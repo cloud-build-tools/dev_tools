@@ -1,0 +1,38 @@
+// Copyright (c) 2026 ByteDance Ltd. and/or its affiliates.
+// SPDX-License-Identifier: Apache-2.0
+//
+// Licensed under the Apache License, Version 2.0; see LICENSE at the repository root.
+// Third-party components and licenses: see THIRD-PARTY.md.
+
+// Build Tools 打包机 versionCode 注入 init-script。
+// 用法: VIBE_VERSION_CODE=<正整数> ./gradlew --init-script build-tools-versioncode.init.gradle assembleRelease
+// 打包器自有文件,不进创作者仓库、不进 APK。只对 com.android.application 模块生效,
+// 在 afterEvaluate 注册以后发制人(创作者工程自己的 onVariants 也会被覆盖);
+// AGP 8.9.2 实测通过,AGP < 7 分支未实测,依赖出包后的 aapt 门禁兜底。
+def raw = System.getenv("VIBE_VERSION_CODE")
+if (raw == null || raw.trim().isEmpty()) {
+    logger.lifecycle("[build-tools] VIBE_VERSION_CODE 未设置,不注入 versionCode")
+} else {
+    def target = raw.trim() as Integer
+    if (target < 1) throw new GradleException("[build-tools] VIBE_VERSION_CODE 必须是正整数: " + raw)
+    allprojects { p ->
+        p.afterEvaluate {
+            if (!p.plugins.hasPlugin("com.android.application")) return
+            def ac = p.extensions.findByName("androidComponents")
+            try {
+                if (ac != null) {                       // AGP 7+
+                    ac.onVariants(ac.selector().all()) { v ->
+                        v.outputs.each { it.versionCode.set(target) }
+                    }
+                } else {                                // AGP < 7 老工程(未实测)
+                    p.android.applicationVariants.all { v ->
+                        v.outputs.each { it.versionCodeOverride = target }
+                    }
+                }
+                logger.lifecycle("[build-tools] ${p.path} versionCode -> ${target}")
+            } catch (Throwable t) {
+                logger.warn("[build-tools] ${p.path} versionCode 注入失败,交由出包后 aapt 门禁兜底: ${t.message}")
+            }
+        }
+    }
+}

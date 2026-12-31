@@ -1,0 +1,47 @@
+// Copyright (c) 2026 ByteDance Ltd. and/or its affiliates.
+// SPDX-License-Identifier: Apache-2.0
+//
+// Licensed under the Apache License, Version 2.0; see LICENSE at the repository root.
+// Third-party components and licenses: see THIRD-PARTY.md.
+
+// Build Tools 打包机:构建时把工程里的官方 Maven 仓库换成国内镜像,不改创作者仓库。
+// 放在 GRADLE_USER_HOME/init.d/,Gradle 每次构建自动加载。
+// 原地替换保留工程原来的仓库顺序和 content 过滤;settings 里另在末尾补后备,镜像下不到时依次回落。
+def MIRRORS = [
+    'https://dl.google.com/dl/android/maven2/': 'https://maven.aliyun.com/repository/google/',
+    'https://repo.maven.apache.org/maven2/'   : 'https://maven.aliyun.com/repository/central/',
+    'https://plugins.gradle.org/m2/'          : 'https://maven.aliyun.com/repository/gradle-plugin/',
+]
+def FALLBACKS = [
+    'https://mirrors.cloud.tencent.com/nexus/repository/maven-public/',
+    'https://repo.huaweicloud.com/repository/maven/',
+] + MIRRORS.keySet()
+
+def rewrite = { repos ->
+    repos.withType(MavenArtifactRepository).configureEach { r ->
+        def u = r.url.toString()
+        if (!u.endsWith('/')) u += '/'
+        def to = MIRRORS[u]
+        if (to != null) r.url = to
+    }
+}
+def addFallbacks = { repos ->
+    def urls = repos.withType(MavenArtifactRepository).collect { it.url.toString() }
+    if (!urls.any { it.startsWith('https://maven.aliyun.com/') }) return
+    FALLBACKS.findAll { f -> !urls.contains(f) }.eachWithIndex { f, i ->
+        repos.maven { name = "build-toolsFallback${i}"; url = f }
+    }
+}
+
+beforeSettings { s ->
+    rewrite(s.pluginManagement.repositories)
+    rewrite(s.dependencyResolutionManagement.repositories)
+}
+settingsEvaluated { s ->
+    addFallbacks(s.pluginManagement.repositories)
+    addFallbacks(s.dependencyResolutionManagement.repositories)
+}
+allprojects { p ->
+    rewrite(p.buildscript.repositories)
+    rewrite(p.repositories)
+}

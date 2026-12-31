@@ -1,0 +1,12 @@
+cbaedfc2f70d595b6585857ca2567da7f5db3af7be109016b506dfd038c107ce  ./README.md
+51ac8eb899ecd218c9272796c483f98cfe6afdf1fbc31729fac0b78f7b81007b  ./NOTICE
+85d49fa4125567d19064bd35fdc74ea20130741f6631fb450518ffacf15fb0cd  ./TEST-REPORT.md
+6a7c20527a5162f1f7deea143c1ef6ad49e40e2b84920a8c9e61f8578413c417  ./THIRD-PARTY.md
+46d7bfb7710c3d9c14a8c2d8004be25ade5aa39a5d8eeb921279db9dee59ba03  ./builder/README.md
+a38c785631a6ae1b466bb84ea54ea8d1d7056879e85d50c9c3d99f25befd9a82  ./builder/.dockerignore
+89b70f9822ec560f8f15aea135f9c40b60a58fd411f0eaf987802f1a0ac3649c  ./builder/Dockerfile
+3ae091514b3b0d948db90efcb2ffb2fcf629a313d3967d79a30c7051af816cd2  ./builder/gradle/build-tools-maven-mirrors.init.gradle
+26bb30d9e952052c5f2a99a2897c77291dee4094da7773d9e332619d008aac3e  ./builder/gradle/build-tools-versioncode.init.gradle
+b1d0378f3d0c7b86fd76d617386eb4541168e890550f0e662c2aa6e81ff82621  ./builder/scripts/build-tools_build_apk.sh
+1b65df4a55804c59ae4c43b86876577f5b21f2ed06f4598a7cdd9b2e3e51f5db  ./builder/scripts/build-tools_gen_keystore.sh
+dacc860f0f34b97e2f8ae8eb4c6608d69d5a1cc58bcf1fe9c5ccd642a3331252  ./builder/scripts/build-tools_sign_apk.sh

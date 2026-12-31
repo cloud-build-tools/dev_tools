@@ -1,0 +1,3 @@
+# Apache-2.0 severity gate: warnings and above fail the build.
+severity=warning
+external-sources=true

@@ -1,0 +1,22 @@
+NOTICE
+======
+
+Copyright (c) 2026 ByteDance Ltd. and/or its affiliates.
+
+本仓库以 Apache License, Version 2.0 授权发布，完整许可文本见仓库根目录 `LICENSE`。
+源代码文件头的 SPDX 标识为 `Apache-2.0`。
+
+第三方组件
+----------
+本仓库代码与构建产物中包含或依赖的第三方组件、版本、引入方式与许可证，
+逐项列在 `THIRD-PARTY.md`。按 Apache-2.0 第 4 条，分发本仓库或其衍生作品时，
+须同时保留本 NOTICE 与 `THIRD-PARTY.md` 中的相关声明。
+
+对外分发镜像
+------------
+本仓库产出的打包机镜像、签名镜像与节点控制镜像包含 Android SDK、JDK 等第三方组件。
+源码以 Apache-2.0 发布，不改变这些组件各自的许可义务；对外分发镜像前需重新评估，
+至少包括：
+- Android SDK 各组件的许可条款（是否允许随镜像再分发）；
+- JDK（GPLv2 + Classpath Exception）在对外分发时的源码提供义务；
+- Apache-2.0 组件（Gradle、kubectl、aws-cli、AGP、Kotlin 等）的 NOTICE 保留义务；
